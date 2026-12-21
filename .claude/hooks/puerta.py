@@ -20,7 +20,7 @@ est["firma"] = firma
 if est["veces"] > n.CFG["max_repeticiones_sin_avance"]:
     s.unlink()
     print(json.dumps({"systemMessage": f"Verificación de {c.nombre} detenida en la fase '{p['fase']}' tras {est['veces'] - 1} intentos sin avance. "
-                      f"No hay informe final. Para retomar: /verificar {c.nombre}"}, ensure_ascii=False))
+                      f"No hay informe final. Para retomar, dile a Claude: continúa con {c.nombre}"}, ensure_ascii=False))
     sys.exit(0)
 s.write_text(json.dumps(est, ensure_ascii=False), encoding="utf-8")
 print(json.dumps({"decision": "block", "reason": f"El caso {c.nombre} no ha terminado: fase '{p['fase']}', {len(p['tareas'])} tarea(s). "

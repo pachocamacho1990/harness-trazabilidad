@@ -30,18 +30,24 @@ La carpeta contiene una carpeta `.claude` que puede aparecer oculta. No la borre
 
 **2. Copia tus documentos en la carpeta `documentos/`.** Da igual si están mezclados. Si son varios proyectos, usa una subcarpeta por proyecto.
 
-**3. Haz doble clic en el archivo de inicio:**
+**3. Abre Claude Code en la carpeta del harness.** En una terminal, entra a la carpeta y escribe `claude`:
 
-- Windows: `INICIAR-Windows.bat`
-- Mac: `INICIAR-Mac.command`
+```
+cd ruta/a/harness-trazabilidad
+claude
+```
 
-Se configura solo y abre Claude Code. Si pregunta si confías en la carpeta, acepta. Sin eso, los controles del harness no se activan.
+Si no sabes la ruta, escribe `cd ` (con un espacio) y arrastra la carpeta a la terminal. Si Claude Code pregunta si confías en la carpeta, acepta. Sin eso, los controles del harness no se activan.
 
-Claude encuentra tus documentos, los clasifica y empieza. Si la carpeta `documentos/` está vacía, te guía.
+**4. Escribe con tus palabras.** Basta un "hola". Claude configura lo que falte en tu computador, encuentra tus documentos, los clasifica y empieza. Si la carpeta `documentos/` está vacía, te guía. La primera vez puede pedirte permiso para ejecutar la configuración: acéptalo.
 
-**Si el doble clic no funciona** (algunas empresas lo bloquean, y Mac puede pedir que lo abras con clic derecho → *Abrir*), abre una terminal en la carpeta del harness, escribe `claude` y luego `/empezar`. Claude hace el resto, incluida la configuración.
+No hay comandos que aprender. Por ejemplo, puedes decir:
 
-Si prefieres practicar primero, escribe `/verificar demo`. Es un caso ficticio con errores puestos a propósito.
+- "Quiero practicar primero": usa un caso ficticio con errores puestos a propósito.
+- "Mis documentos están en Descargas/proyecto-x".
+- "Ya copié la versión corregida del análisis funcional".
+- "Sigue donde quedamos" o "¿cómo va?".
+- "Abre el tablero".
 
 ## Qué verás
 
@@ -51,7 +57,7 @@ Si prefieres practicar primero, escribe `/verificar demo`. Es un caso ficticio c
 
 También te preguntará si tiene una duda que cambie el resultado, por ejemplo dos versiones de un documento o una persona que no sabe si es del cliente.
 
-Si cierras y vuelves otro día, abre el harness de la misma forma y Claude retoma donde quedó.
+Si cierras y vuelves otro día, abre Claude Code en la misma carpeta, saluda y Claude retoma donde quedó.
 
 ## Qué recibes
 
@@ -78,7 +84,7 @@ También puedes preguntarle a Claude: "explícame el hallazgo REQ-004".
 
 ## Cuando el equipo corrija un documento
 
-Copia la versión nueva en `documentos/` y abre el harness. Claude la detecta, sustituye la anterior (que queda guardada en `versiones/`) y rehace solo lo afectado. El dashboard muestra cuántas brechas se resolvieron, persisten o son nuevas.
+Copia la versión nueva en `documentos/` y díselo a Claude, o simplemente salúdalo si acabas de abrirlo. Claude la detecta, sustituye la anterior (que queda guardada en `versiones/`) y rehace solo lo afectado. El dashboard muestra cuántas brechas se resolvieron, persisten o son nuevas.
 
 ---
 
@@ -132,15 +138,15 @@ Crea las carpetas y copia los archivos sin tocar los originales.
 
 | Qué ves | Qué hacer |
 |---|---|
-| `python` no se reconoce | Prueba `python3` o `py`. Si tampoco, instala Python desde python.org y marca "Add to PATH". |
-| `/empezar` no aparece | Claude Code se abrió en otra carpeta. Ciérralo y ábrelo en la del harness. |
+| Falta Python | Claude te propone cómo instalarlo. Si lo haces tú, descárgalo de python.org y, en Windows, marca "Add to PATH". Después cierra la terminal y vuelve a abrirla. |
+| Claude no sabe qué es el harness | Claude Code se abrió en otra carpeta. Ciérralo y ábrelo en la del harness. |
 | El tablero no se abre | Abre `casos/nombre-del-caso/informe/tablero.html` con doble clic. |
 | El tablero dice que no hay avances | Claude Code se cerró o espera una respuesta tuya. Vuelve a esa ventana. |
 | "Los hooks no están activos" | Claude lo corrige solo. Si insiste, cierra Claude Code, ábrelo de nuevo y acepta confiar en la carpeta. |
 | El PDF casi no tiene texto | Está escaneado. Consigue el Word o pásale reconocimiento de texto. |
-| Falta el lector de PDF | Ejecuta `pip install pypdf`, o guarda el documento como `.docx`. |
+| Falta el lector de PDF | Claude te propone instalarlo: acepta, o guarda el documento como `.docx`. |
 | No se detectaron hablantes | Descarga la transcripción con nombres. Sin ellos no se distingue lo que pidió el cliente de lo que propuso el equipo. |
-| "Verificación detenida… sin avance" | Escribe `/verificar nombre-del-caso` para retomar. Si se repite, pide a Claude que explique qué lo bloquea. |
+| "Verificación detenida… sin avance" | Dile a Claude que continúe. Si se repite, pídele que explique qué lo bloquea. |
 
 ## Límites
 
@@ -178,7 +184,7 @@ flowchart TD
 
 Con `aprobacion_humana` en `false` el proceso corre completo sin pausa fija. El informe lo declara como límite, porque un requisito mal interpretado pasaría sin revisión.
 
-Después de cambiar una skill o la configuración, ejecuta `/verificar demo` y pide a Claude `evaluar demo`: compara el resultado con 15 comprobaciones conocidas.
+Después de cambiar una skill o la configuración, pide a Claude que verifique el demo y luego lo evalúe: compara el resultado con 26 comprobaciones conocidas.
 
 ## Licencia
 

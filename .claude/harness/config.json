@@ -9,7 +9,7 @@
   "hallazgos_por_lote": 10,
   "max_agentes_en_paralelo": 5,
   "max_rondas_auditoria": 3,
-  "aprobacion_humana": true,
+  "aprobacion_humana": false,
   "abrir_navegador": true,
   "control_cada_n_cubiertos": 5,
   "max_repeticiones_sin_avance": 3

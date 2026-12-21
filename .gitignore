@@ -1,0 +1,10 @@
+# Los casos contienen información de clientes: no se versionan
+casos/*
+!casos/demo/
+casos/demo/trabajo/
+casos/demo/informe/
+.claude/harness/.sesiones/
+.claude/settings.local.json
+__pycache__/
+documentos/*
+!documentos/LEER.txt

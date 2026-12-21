@@ -1,0 +1,127 @@
+{
+ "descripcion": "Defectos sembrados en el caso demo. Los agentes no leen este archivo.",
+ "requisitos": [
+  {
+   "nombre": "Decisión cambiada: 15 %, el funcional quedó en 10 %",
+   "cita": "Que sean quince",
+   "documento": "funcional",
+   "acepta": [
+    "contradice"
+   ]
+  },
+  {
+   "nombre": "Decisión cambiada: las historias sí están bien",
+   "cita": "Que sean quince",
+   "documento": "historias",
+   "acepta": [
+    "cubierto"
+   ],
+   "trampa": true
+  },
+  {
+   "nombre": "Aceptación corta: WhatsApp",
+   "cita": "por WhatsApp también",
+   "documento": "funcional",
+   "acepta": [
+    "parcial"
+   ]
+  },
+  {
+   "nombre": "Aceptación corta: WhatsApp",
+   "cita": "por WhatsApp también",
+   "documento": "tecnico",
+   "acepta": [
+    "parcial"
+   ]
+  },
+  {
+   "nombre": "Exportar a Excel olvidado en todos",
+   "cita": "bajar a Excel",
+   "documento": "funcional",
+   "acepta": [
+    "ausente",
+    "parcial"
+   ]
+  },
+  {
+   "nombre": "Exportar a Excel olvidado en todos",
+   "cita": "bajar a Excel",
+   "documento": "historias",
+   "acepta": [
+    "ausente",
+    "parcial"
+   ]
+  },
+  {
+   "nombre": "Exportar a Excel olvidado en todos",
+   "cita": "bajar a Excel",
+   "documento": "tecnico",
+   "acepta": [
+    "ausente",
+    "parcial"
+   ]
+  },
+  {
+   "nombre": "Tiempo de respuesta 2 s, el técnico dice 5 s",
+   "cita": "más de dos segundos",
+   "documento": "tecnico",
+   "acepta": [
+    "contradice"
+   ]
+  },
+  {
+   "nombre": "Exclusión: app móvil incluida en el técnico",
+   "cita": "app no",
+   "documento": "tecnico",
+   "acepta": [
+    "contradice"
+   ]
+  },
+  {
+   "nombre": "Auditoría de cambios sin diseño técnico",
+   "cita": "quién cambió cada pedido",
+   "documento": "tecnico",
+   "acepta": [
+    "ausente"
+   ]
+  },
+  {
+   "nombre": "Trampa: remito escrito como nota de entrega",
+   "cita": "se emite el remito",
+   "documento": "funcional",
+   "acepta": [
+    "cubierto"
+   ],
+   "trampa": true
+  },
+  {
+   "nombre": "Trampa: depósito escrito como centro de almacenamiento",
+   "cita": "disponible en cada depósito",
+   "documento": "funcional",
+   "acepta": [
+    "cubierto"
+   ],
+   "trampa": true
+  },
+  {
+   "nombre": "Ambiguo: el equipo inventó 12 meses",
+   "cita": "guardar un buen tiempo",
+   "documento": "funcional",
+   "acepta": [
+    "parcial"
+   ]
+  }
+ ],
+ "extras": [
+  {
+   "nombre": "Programa de puntos que nadie pidió",
+   "cita": "acumular puntos",
+   "documento": "historias"
+  },
+  {
+   "nombre": "App móvil excluida por el cliente",
+   "cita": "aplicación móvil nativa",
+   "documento": "tecnico"
+  }
+ ]
+}

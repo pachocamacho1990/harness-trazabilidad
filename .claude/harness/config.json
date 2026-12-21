@@ -1,0 +1,16 @@
+{
+  "documentos": {
+    "funcional": {"prefijo": "AF", "nombre": "Análisis funcional"},
+    "historias": {"prefijo": "HU", "nombre": "Historias de usuario"},
+    "tecnico": {"prefijo": "AT", "nombre": "Análisis técnico y desarrollo"}
+  },
+  "palabras_por_bloque": 2500,
+  "requisitos_por_lote": 12,
+  "hallazgos_por_lote": 10,
+  "max_agentes_en_paralelo": 5,
+  "max_rondas_auditoria": 3,
+  "aprobacion_humana": true,
+  "abrir_navegador": true,
+  "control_cada_n_cubiertos": 5,
+  "max_repeticiones_sin_avance": 3
+}

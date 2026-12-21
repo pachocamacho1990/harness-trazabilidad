@@ -1,0 +1,106 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 .claude/harness/arnes.py nuevo *)",
+      "Bash(python3 .claude/harness/arnes.py preparar *)",
+      "Bash(python3 .claude/harness/arnes.py siguiente *)",
+      "Bash(python3 .claude/harness/arnes.py validar *)",
+      "Bash(python3 .claude/harness/arnes.py linea-base *)",
+      "Bash(python3 .claude/harness/arnes.py informe *)",
+      "Bash(python3 .claude/harness/arnes.py evaluar *)",
+      "Bash(python3 .claude/harness/arnes.py casos *)",
+      "Bash(python3 .claude/harness/arnes.py mirar *)",
+      "Bash(python3 .claude/harness/arnes.py agregar *)",
+      "Bash(python3 .claude/harness/arnes.py tablero *)",
+      "PowerShell(python3 .claude/harness/arnes.py nuevo *)",
+      "PowerShell(python3 .claude/harness/arnes.py preparar *)",
+      "PowerShell(python3 .claude/harness/arnes.py siguiente *)",
+      "PowerShell(python3 .claude/harness/arnes.py validar *)",
+      "PowerShell(python3 .claude/harness/arnes.py linea-base *)",
+      "PowerShell(python3 .claude/harness/arnes.py informe *)",
+      "PowerShell(python3 .claude/harness/arnes.py evaluar *)",
+      "PowerShell(python3 .claude/harness/arnes.py casos *)",
+      "PowerShell(python3 .claude/harness/arnes.py mirar *)",
+      "PowerShell(python3 .claude/harness/arnes.py agregar *)",
+      "PowerShell(python3 .claude/harness/arnes.py tablero *)",
+      "Bash(python3 .claude/harness/arnes.py casos)",
+      "PowerShell(python3 .claude/harness/arnes.py casos)",
+      "Edit(/casos/*/trabajo/**)"
+    ],
+    "ask": [
+      "Bash(python3 .claude/harness/arnes.py aprobar *)",
+      "PowerShell(python3 .claude/harness/arnes.py aprobar *)"
+    ],
+    "deny": [
+      "WebFetch",
+      "WebSearch",
+      "mcp__*",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "PowerShell(Invoke-WebRequest *)",
+      "PowerShell(Invoke-RestMethod *)",
+      "Edit(/casos/*/entrada/**)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/sesion.py",
+              "python3"
+            ],
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep|Glob|Write|Edit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/proteger.py"
+            ],
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/validar.py"
+            ],
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/puerta.py"
+            ],
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

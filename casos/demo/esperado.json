@@ -110,6 +110,88 @@
    "acepta": [
     "parcial"
    ]
+  },
+  {
+   "nombre": "Decisión cambiada: corte a las 14, el funcional quedó en 16",
+   "cita": "Pongamos el corte a las dos",
+   "documento": "funcional",
+   "acepta": [
+    "contradice"
+   ]
+  },
+  {
+   "nombre": "Decisión cambiada: las historias recogen el corte a las 14",
+   "cita": "Pongamos el corte a las dos",
+   "documento": "historias",
+   "acepta": [
+    "cubierto"
+   ],
+   "trampa": true
+  },
+  {
+   "nombre": "Pedido mínimo sin historia de usuario",
+   "cita": "cincuenta mil pesos",
+   "documento": "historias",
+   "acepta": [
+    "ausente"
+   ]
+  },
+  {
+   "nombre": "Faltantes: decide el comercio, la historia ajusta sola",
+   "cita": "acepta la entrega parcial",
+   "documento": "historias",
+   "acepta": [
+    "contradice"
+   ]
+  },
+  {
+   "nombre": "Deuda: retener el pedido, el técnico lo rechaza",
+   "cita": "queda retenido hasta que cobranzas",
+   "documento": "tecnico",
+   "acepta": [
+    "contradice"
+   ]
+  },
+  {
+   "nombre": "Vencimiento de refrigerados sin diseño técnico",
+   "cita": "fecha de vencimiento del lote",
+   "documento": "tecnico",
+   "acepta": [
+    "ausente"
+   ]
+  },
+  {
+   "nombre": "Cada vendedor ve sus clientes, el técnico muestra todos",
+   "cita": "solamente sus propios clientes",
+   "documento": "tecnico",
+   "acepta": [
+    "contradice"
+   ]
+  },
+  {
+   "nombre": "Reclamo en 48 horas, el funcional dice 72",
+   "cita": "dentro de las cuarenta y ocho horas",
+   "documento": "funcional",
+   "acepta": [
+    "contradice"
+   ]
+  },
+  {
+   "nombre": "Piloto con 30 comercios, el funcional abre a todos",
+   "cita": "piloto con treinta comercios de Rosario",
+   "documento": "funcional",
+   "acepta": [
+    "contradice"
+   ]
+  },
+  {
+   "nombre": "Trampa: repetir pedido escrito como duplicar compra",
+   "cita": "repetir el último pedido",
+   "documento": "funcional",
+   "acepta": [
+    "cubierto"
+   ],
+   "trampa": true
   }
  ],
  "extras": [
@@ -122,6 +204,11 @@
    "nombre": "App móvil excluida por el cliente",
    "cita": "aplicación móvil nativa",
    "documento": "tecnico"
+  },
+  {
+   "nombre": "Anuncios de proveedores que nadie pidió",
+   "cita": "anuncios rotativos",
+   "documento": "funcional"
   }
  ]
 }

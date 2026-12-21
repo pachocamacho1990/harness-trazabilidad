@@ -3,6 +3,7 @@ casos/*
 !casos/demo/
 casos/demo/trabajo/
 casos/demo/informe/
+casos/demo/versiones/
 .claude/harness/.sesiones/
 .claude/settings.local.json
 __pycache__/

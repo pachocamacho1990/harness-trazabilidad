@@ -184,7 +184,7 @@ flowchart TD
 
 Con `aprobacion_humana` en `false` el proceso corre completo sin pausa fija. El informe lo declara como límite, porque un requisito mal interpretado pasaría sin revisión.
 
-Después de cambiar una skill o la configuración, pide a Claude que verifique el demo y luego lo evalúe: compara el resultado con 15 comprobaciones conocidas.
+Después de cambiar una skill o la configuración, pide a Claude que verifique el demo y luego lo evalúe: compara el resultado con 26 comprobaciones conocidas.
 
 ## Licencia
 

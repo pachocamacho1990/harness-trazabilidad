@@ -1,2 +1,3 @@
 Deja aquí la transcripción de la reunión y los documentos del equipo.
 Pueden estar mezclados y tener cualquier nombre. Si son varios proyectos, usa una subcarpeta por proyecto.
+Luego abre Claude Code en la carpeta del harness y salúdalo: él se encarga del resto.

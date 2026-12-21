@@ -98,7 +98,7 @@ def _vivo(c, p):
     fs = [f for f in [*c.partes.glob("*.json"), c.t / "requisitos.json", c.t / "manifiesto.json"] if f.exists()]
     ult = max((f.stat().st_mtime for f in fs), default=time.time())
     b = [av, '<p id="quieto" class="aviso" hidden>No hay avances recientes. Si cerraste Claude Code, ábrelo y escribe '
-         f'<b style="display:inline;font-size:inherit">/verificar {c.nombre}</b> para continuar.</p>',
+         f'<b style="display:inline;font-size:inherit">continúa con {c.nombre}</b> para continuar.</p>',
          f'<div class="dos"><section><h2>Paso {i + 1} de {len(PASOS)}</h2><ol>{pasos}</ol></section><section><h2>Terminado hace poco</h2>'
          f'<p class="m">Último avance: <span id="hace" data-t="{ult:.0f}"></span></p>{_actividad(c)}</section></div>']
     pr = c.t / "requisitos.json"

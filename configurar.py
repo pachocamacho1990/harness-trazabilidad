@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ejecutar una vez por computador, antes de abrir Claude Code: python configurar.py
+"""Lo ejecuta Claude la primera vez en cada computador; la persona no tiene que hacerlo.
 
 Detecta cómo se llama Python aquí, activa los hooks y los permisos con ese nombre y comprueba que respondan.
 """
@@ -55,7 +55,7 @@ def main():
         print("Lectura de PDF: disponible.")
     except ImportError:
         print("Lectura de PDF: no disponible (opcional, pip install pypdf). Word, Excel, VTT y texto sí funcionan.")
-    print("\nListo. Si Claude Code ya está abierto, los cambios se aplican solos. Si no, ábrelo aquí y escribe: /empezar")
+    print("\nListo. Los cambios se aplican solos en Claude Code. Continúa con lo que pidió la persona.")
 
 
 if __name__ == "__main__":

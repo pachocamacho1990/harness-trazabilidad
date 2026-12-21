@@ -20,7 +20,13 @@ Los archivos pueden estar mezclados y tener cualquier nombre. Formatos: Word (`.
 
 ## Primera vez: paso a paso
 
-**1. Descomprime el harness** en una ubicación fija, por ejemplo `Documentos/harness-trazabilidad`. Contiene una carpeta `.claude` que puede aparecer oculta. No la borres ni la muevas.
+**1. Descarga el harness.** En [la página del repositorio](https://github.com/pachocamacho1990/harness-trazabilidad), pulsa *Code → Download ZIP* y descomprímelo en una ubicación fija, por ejemplo `Documentos/harness-trazabilidad`. Si usas Git, también puedes clonarlo:
+
+```
+git clone https://github.com/pachocamacho1990/harness-trazabilidad.git
+```
+
+La carpeta contiene una carpeta `.claude` que puede aparecer oculta. No la borres ni la muevas.
 
 **2. Copia tus documentos en la carpeta `documentos/`.** Da igual si están mezclados. Si son varios proyectos, usa una subcarpeta por proyecto.
 
@@ -173,3 +179,7 @@ flowchart TD
 Con `aprobacion_humana` en `false` el proceso corre completo sin pausa fija. El informe lo declara como límite, porque un requisito mal interpretado pasaría sin revisión.
 
 Después de cambiar una skill o la configuración, ejecuta `/verificar demo` y pide a Claude `evaluar demo`: compara el resultado con 15 comprobaciones conocidas.
+
+## Licencia
+
+[MIT](LICENSE). Puedes usarlo, modificarlo y compartirlo si conservas el aviso de licencia.

@@ -53,9 +53,9 @@ No hay comandos que aprender. Por ejemplo, puedes decir:
 
 **El tablero se abre solo en tu navegador** y se actualiza cada pocos segundos: en qué paso va, qué tareas terminaron y los resultados a medida que aparecen. Cuando termina, la misma página se convierte en el dashboard del análisis, con la matriz, los filtros y la evidencia de cada hallazgo.
 
-**Claude trabaja solo y se detiene en un momento fijo: cuando debes revisar la lista de requisitos.** Se abre en el navegador y el tablero te avisa. Mira si falta algo, si algo no se acordó y si la prioridad es correcta. Todo lo demás se compara contra esa lista, así que es la revisión más importante. Para continuar, responde en Claude Code y confirma el registro de tu aprobación.
+**Claude trabaja solo hasta el informe.** Extrae de la transcripción lo que pidió el cliente y comprueba cada punto en los documentos del equipo. No tienes que revisar ni aprobar nada por el camino.
 
-También te preguntará si tiene una duda que cambie el resultado, por ejemplo dos versiones de un documento o una persona que no sabe si es del cliente.
+Solo te preguntará si tiene una duda que cambie el resultado, por ejemplo dos versiones de un documento o una persona que no sabe si es del cliente.
 
 Si cierras y vuelves otro día, abre Claude Code en la misma carpeta, saluda y Claude retoma donde quedó.
 
@@ -68,7 +68,7 @@ Todo queda en `casos/nombre-del-caso/informe/`:
 | `tablero.html` | Avance en vivo y, al terminar, dashboard interactivo del análisis |
 | `informe.html` | Documento para compartir o imprimir a PDF: dictamen, matriz, qué corregir y preguntas para el cliente |
 | `matriz.csv` | La matriz completa, para abrir en Excel |
-| `linea-base.html` | La lista de requisitos que aprobaste |
+| `linea-base.html` | Lo que pidió el cliente, según la transcripción |
 
 Cómo leer la matriz:
 
@@ -124,11 +124,9 @@ arnes.py agregar <caso> <tipo> "<archivo>" "<otro archivo>"
 
 Crea las carpetas y copia los archivos sin tocar los originales.
 
-**Paso 5. Verificar.** Usa la skill `verificar` con el caso. Avisa que el tablero se abrirá en el navegador y que harás una pausa para que revise los requisitos.
+**Paso 5. Verificar.** Usa la skill `verificar` con el caso. Avisa que el tablero se abrirá en el navegador y sigue hasta el informe sin pausas.
 
-**Paso 6. Acompañar la aprobación.** La lista se abre sola. Resume cuántos requisitos hay y señala primero los ambiguos y las interpretaciones discutibles. No sugieras aprobar sin leer. Cuando apruebe, registra la aprobación y sigue hasta el final.
-
-**Paso 7. Entregar.** El dashboard se abre solo. Da el dictamen en una frase, las brechas críticas y altas, y las preguntas para el cliente. Menciona los límites que declare el informe. Ofrece un siguiente paso concreto, como redactar el correo con las preguntas.
+**Paso 6. Entregar.** El dashboard se abre solo. Da el dictamen en una frase, las brechas críticas y altas, y las preguntas para el cliente. Menciona los límites que declare el informe. Ofrece un siguiente paso concreto, como redactar el correo con las preguntas.
 
 **Si aparece una versión nueva** de un documento ya analizado: `arnes.py agregar <caso> <tipo> "<archivo>" --reemplazar`. Si cambió el nombre, añade `--sustituye "<nombre viejo>"`. Luego usa la skill `verificar`.
 
@@ -163,9 +161,8 @@ flowchart TD
   B --> C[Consolidar lista de requisitos]
   C --> D{Auditar: ¿falta algo?}
   D -- sí, hasta 3 rondas --> C
-  D -- no --> E[Aprobación de una persona]
-  E --> F[Requisito → documento]
-  E --> G[Documento → requisito]
+  D -- no --> F[Requisito → documento]
+  D -- no --> G[Documento → requisito]
   G -- pedido omitido --> C
   F --> H[Refutar hallazgos]
   G --> H
@@ -182,7 +179,7 @@ flowchart TD
 | `.claude/harness/tablero.py` | Genera el tablero en vivo y el dashboard final |
 | `.claude/harness/config.json` | Tipos de documento, tamaños, rondas de auditoría, aprobación humana (`aprobacion_humana`) y apertura del navegador (`abrir_navegador`) |
 
-Con `aprobacion_humana` en `false` el proceso corre completo sin pausa fija. El informe lo declara como límite, porque un requisito mal interpretado pasaría sin revisión.
+Con `aprobacion_humana` en `false`, el valor por defecto, el proceso corre completo sin pausa fija. El informe lo declara como límite, porque nadie revisó la interpretación de los requisitos. Con `true`, se detiene para que una persona apruebe la lista antes de comparar.
 
 Después de cambiar una skill o la configuración, pide a Claude que verifique el demo y luego lo evalúe: compara el resultado con 26 comprobaciones conocidas.
 

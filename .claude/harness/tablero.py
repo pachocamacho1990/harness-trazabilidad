@@ -10,7 +10,7 @@ from reporte import MARCA, _cita, _citas
 
 PASOS = [("Leer los documentos", ["preparar"]), ("Identificar participantes", ["participantes"]),
          ("Extraer lo que pidió el cliente", ["extraccion"]), ("Consolidar requisitos", ["consolidacion", "retroalimentar"]),
-         ("Auditar que no falte nada", ["auditoria", "incorporar_auditoria"]), ("Aprobar la lista", ["aprobacion"]),
+         ("Auditar que no falte nada", ["auditoria", "incorporar_auditoria"]), *([("Aprobar la lista", ["aprobacion"])] if n.CFG["aprobacion_humana"] else []),
          ("Comparar con los documentos", ["trazado"]), ("Refutar los hallazgos", ["refutacion"]), ("Emitir el informe", ["informe"])]
 ORDEN = ["cubierto", "parcial", "ausente", "contradice", "no_aplica"]
 
@@ -102,7 +102,7 @@ def _vivo(c, p):
          f'<div class="dos"><section><h2>Paso {i + 1} de {len(PASOS)}</h2><ol>{pasos}</ol></section><section><h2>Terminado hace poco</h2>'
          f'<p class="m">Último avance: <span id="hace" data-t="{ult:.0f}"></span></p>{_actividad(c)}</section></div>']
     pr = c.t / "requisitos.json"
-    if i >= 6 and pr.exists():
+    if p["fase"] in ("trazado", "refutacion", "informe") and pr.exists():
         ver = {}
         for f in c.partes.glob("trazado_*.json"):
             if not n.validar_archivo(c, f):
@@ -122,7 +122,7 @@ def _fin(c):
     graves = sum(x["severidad"] in ("crítica", "alta") for x in hs)
     amb = [x for x in m if x["estado"] == "ambiguo"]
     b = [f'<div class="aviso"><b style="font-size:24px">{r["dictamen"]}</b><p>{cub} de {len(m)} requisitos del cliente están cubiertos en todos los documentos donde aplican.</p>'
-         '<p><a href="informe.html">Informe para compartir</a> · <a href="matriz.csv">Matriz para Excel</a> · <a href="linea-base.html">Requisitos aprobados</a></p></div>',
+         '<p><a href="informe.html">Informe para compartir</a> · <a href="matriz.csv">Matriz para Excel</a> · <a href="linea-base.html">Requisitos del cliente</a></p></div>',
          f'<div class="cifras"><div><strong>{len(hs)}</strong>brechas por corregir</div><div><strong>{graves}</strong>de severidad crítica o alta</div>'
          f'<div><strong>{len(r["extras"])}</strong>contenidos no pedidos o excluidos</div><div><strong>{len(amb)}</strong>preguntas para el cliente</div></div>']
     if x := r["comparacion"]:

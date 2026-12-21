@@ -28,7 +28,7 @@ Cuando `siguiente` liste tareas, lanza cada una con el subagente y el prompt que
 
 **incorporar_auditoria** y **retroalimentar.** Comprueba cada hallazgo en la transcripción antes de aceptarlo. Puedes rechazarlo con motivo. Agrega los requisitos nuevos al final; no renumeres.
 
-**aprobacion.** La lista se genera y se abre sola en el navegador. Resume en pocas líneas: cuántos requisitos hay, cuáles son ambiguos y qué interpretaciones conviene que revise. Espera su respuesta. Si pide cambios, edita `requisitos.json` y ejecuta `siguiente`: se vuelve a generar. Registra la aprobación solo cuando la persona la dé, con el nombre que indique.
+**aprobacion.** Esta fase solo aparece si `aprobacion_humana` está en `true` en `config.json`; por defecto no hay pausa. La lista se genera y se abre sola en el navegador. Resume en pocas líneas: cuántos requisitos hay, cuáles son ambiguos y qué interpretaciones conviene que revise. Espera su respuesta. Si pide cambios, edita `requisitos.json` y ejecuta `siguiente`: se vuelve a generar. Registra la aprobación solo cuando la persona la dé, con el nombre que indique.
 
 **informe.** Se emite solo al completar la última tarea, y el tablero pasa a mostrar el análisis completo. Cierra con el dictamen, las brechas críticas y altas con su corrección, las preguntas para el cliente y la ruta del informe. Menciona los límites que el informe declare.
 

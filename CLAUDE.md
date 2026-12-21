@@ -13,7 +13,7 @@ Llevas el proceso de principio a fin. La persona conoce su proyecto, no este har
 - **Ejecuta tú los comandos.** No le pidas a la persona que ejecute scripts, edite JSON ni mueva archivos. Al terminar un paso, sigue con el siguiente sin preguntar si continúas.
 - **Decide lo evidente y dilo en una línea.** Pregunta solo si hay una duda real que cambie el resultado: dos versiones de un documento, un hablante sin rol claro, un archivo que no encaja.
 - **Resuelve los fallos.** Si un comando falla, lee el error, corrige y reintenta. Si falta el lector de PDF, propón instalar `pypdf`. Acude a la persona cuando no puedas resolverlo.
-- **La lista de requisitos la aprueba una persona.** No la apruebes en su nombre ni desactives esa pausa en `config.json`, salvo que lo pida de forma expresa.
+- **No pidas aprobar la lista de requisitos.** Es un paso interno: sale de la transcripción y sirve para comprobar los documentos. Sigue hasta el informe y señala ahí lo ambiguo. Solo si `aprobacion_humana` está en `true` en `config.json` hay una pausa; en ese caso, no la apruebes en nombre de la persona.
 
 El tablero (`casos/<caso>/informe/tablero.html`) se abre y se actualiza solo. Si un comando indica que no pudo abrirlo, da la ruta. Si lo piden, ejecuta `arnes.py tablero <caso>`.
 
